@@ -2,7 +2,9 @@
 
 Gap-aware, cost-optimised XGBoost for detecting non-technical losses (electricity theft), evaluated with a leakage-free protocol on the SGCC dataset: 42,372 customers, 1,034 daily readings, 8.5% theft.
 
-**Group 2:** Aima, Fatima, Hafsa and Midhat. Department of Electrical Engineering, PNEC, NUST. Machine Learning Complex Engineering Problem, December 2026.
+**Group 2:** Midhat Fatima, Aima Shaikh, Fatima Rizvi and Hafsa Kashif. Department of Electrical Engineering, PNEC, NUST. Machine Learning Complex Engineering Problem, December 2026.
+
+Full write-up: [report/report.pdf](report/report.pdf)
 
 ## Results
 
@@ -53,6 +55,7 @@ To run in Colab, open [`colab_run.ipynb`](colab_run.ipynb).
 | `src/` | Data loading, features, models, experiments and analysis |
 | `models/` | Saved seed-0 models |
 | `results/` | Figures, tables, logs and test scores for the main run |
+| `report/` | Project report (PDF) |
 
 ## Protocol
 
