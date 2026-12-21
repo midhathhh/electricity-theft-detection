@@ -22,6 +22,18 @@ Gap-XGB adds three meter-gap features (missing fraction, longest gap, number of 
 
 ![Precision-recall curves](results/fig_pr_curves.png)
 
+### Do the other models benefit from the gap features?
+
+Follow-up check done after the report (`src/gap_fairness.py`), using the same customers, splits and cost rule. Mean PR-AUC over 5 seeds:
+
+| Model | 42 features | 45 features (gap added) |
+|---|---|---|
+| Logistic regression | 0.275 | 0.280 |
+| RBF-SVM | 0.285 | 0.296 |
+| XGBoost | 0.355 | **0.418** (Gap-XGB) |
+
+With identical settings, adding the gap features raised XGBoost from 0.348 to 0.418. Logistic regression and the SVM were not re-tuned for 45 features, and the LSTM was not tested because it reads daily sequences.
+
 ### Limitations
 
 - Part of the gain depends on missing-data patterns. When extra readings are removed from the test data, Gap-XGB falls below plain XGBoost.
@@ -42,6 +54,7 @@ python src/eda.py              # dataset statistics and figures
 python src/tune.py             # hyper-parameter search on a separate 20% partition
 python src/run_experiments.py  # all models, ablations and robustness, seeds 0-4
 python src/analysis.py         # all result tables and figures
+python src/gap_fairness.py     # follow-up: gap features given to LR and SVM as well
 ```
 
 `run_experiments.py` skips models already listed in `results/runs.csv`. To retrain from scratch, first delete `results/runs.csv` and `results/robustness.csv`.
